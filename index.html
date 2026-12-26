@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sashroy appliance finder</title>
+<meta name="claude:search" content="A website that helps households in Bangladesh find energy efficient fans, bulbs, air conditioners and fridges. Visitors filter by budget, compare products, estimate electricity savings and payback under the 2026 tariff, follow links to retailers and copy awareness posts. Turquoise and pink, with an illustrated room and a spinning ceiling fan. Also: appliance comparison site, energy savings calculator, BLDC fan guide.">
+<meta name="description" content="Compare energy efficient fans, bulbs, air conditioners and fridges in Bangladesh, and see what they could save on your electricity bill.">
+<meta property="og:title" content="Sashroy appliance finder">
+<meta property="og:description" content="Compare energy efficient fans, bulbs, air conditioners and fridges in Bangladesh, and see what they could save on your electricity bill.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2357c5bf'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='16' cy='8' rx='3.2' ry='7'/%3E%3Cellipse cx='16' cy='8' rx='3.2' ry='7' transform='rotate(120 16 16)'/%3E%3Cellipse cx='16' cy='8' rx='3.2' ry='7' transform='rotate(240 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c4124f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08282b);--ink:light-dark(#0c2f33,#e9f7f5);--soft:light-dark(#46666a,#a5c6c6);
+--wall:light-dark(#57c5bf,#0e4a50);--wall2:light-dark(#45b0ab,#0b3d43);--wallink:light-dark(#06292c,#f0fbf9);
+--tint:light-dark(#dcf3f0,#0f393d);--line:light-dark(#a9cfcc,#2a5a5e);
+--pink:light-dark(#c4124f,#ff7fa8);--onpink:light-dark(#ffffff,#33000f);
+--sun:light-dark(#ffd23f,#e9bb2c);--bar:light-dark(#7fa5a6,#5f8c8e);
+--sky:light-dark(#fdf0c4,#132a55);--far:light-dark(#efb79a,#26417a);--near:light-dark(#d97b62,#0f1f42);--lamp:light-dark(#fff6d8,#ffd76a);
+--white:light-dark(#ffffff,#cfe3e1);--shade:light-dark(#d5e4e2,#9dbab8);--wood:light-dark(#8b4a2b,#5c301c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px);font-weight:800}h2{font-size:clamp(30px,3.6vw,42px);font-weight:700}h3{font-size:22px;font-weight:700}
+p{margin:.6em 0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.wall{background:var(--wall);color:var(--wallink)}.tint{background:var(--tint)}.pinkb{background:var(--pink);color:var(--onpink)}
+.soft{color:var(--soft)}.small{font-size:15px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);max-width:none}
+.logo{font:800 25px/1 "Baloo Da 2",sans-serif;text-decoration:none;padding:14px 0;flex:none}
+nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:14px 11px;font-weight:500;font-size:16px}nav a:hover{text-decoration:underline}
+.hero{padding:0;overflow:hidden;background:linear-gradient(var(--white) 0 14px,var(--shade) 14px 20px,var(--wall) 20px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:12px;padding:0 max(5vw,16px);max-width:1360px;align-items:center}
+.hero p{font-size:19px;max-width:44ch}.hero .txt{position:relative;z-index:1;padding:52px 0 34px}.hero svg{overflow:visible;align-self:start;display:block;width:100%;height:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:10px;border:0;background:var(--pink);color:var(--onpink);font:600 17px/1.2 "Hind Siliguri",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.seg{border:0;padding:0;margin:20px 0;display:flex;flex-wrap:wrap;gap:8px}.seg legend{padding:0;margin-bottom:8px;font-weight:600}
+.seg input{position:absolute;opacity:0}
+.seg label{min-height:46px;display:inline-flex;align-items:center;padding:8px 17px;border-radius:10px;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:600;cursor:pointer}
+.seg input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+label{outline:3px solid var(--pink);outline-offset:2px}
+.spin{animation:s 1.1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}html{scroll-behavior:auto}}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px 28px;padding:22px;border-radius:14px;background:var(--tint);margin:0 0 26px}
+.ctl label,.fld label{font-weight:600;font-size:16px;display:block}.ctl output{font-weight:700;color:var(--pink);float:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--pink);margin:0;display:block}
+select,input[type=number]{width:100%;min-height:46px;margin-top:6px;font:500 16px "Hind Siliguri",sans-serif;border:2px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--bg);color:var(--ink)}
+.chk{display:flex!important;align-items:center;gap:10px;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--pink);flex:none}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:22px}
+#cards article{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.pic{background:var(--wall);height:128px;display:grid;place-items:center;position:relative}.pic svg{height:108px;width:200px}
+.off{position:absolute;left:12px;top:12px;background:var(--sun);color:#2b2100;font-weight:700;font-size:14px;padding:3px 9px;border-radius:6px}
+.bd{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}.bd h3{font-size:20px}
+.price{font:700 27px/1.1 "Baloo Da 2",sans-serif;margin:10px 0 0}.price s{font:400 15px "Hind Siliguri",sans-serif;color:var(--soft);margin-left:6px}
+.res{background:var(--tint);border-radius:9px;padding:10px 12px;margin:12px 0}.res b{color:var(--pink);font-size:19px}
+.bd .chk{margin-top:4px;font-weight:500}.bd .btn{margin-top:auto}
+.row{margin:18px 0}.row .top{display:flex;justify-content:space-between;gap:16px;font-weight:600}.row .top span:last-child{flex:none}
+.track{display:flex;height:34px;margin-top:5px}.track i{display:block;height:100%}.p1{background:var(--ink)}.p2{background:var(--bar)}.eff .p2{background:var(--pink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.fld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end;margin-top:22px}
+.big{font-weight:800;font-size:clamp(46px,7vw,82px);line-height:1}
+.slabs{display:flex;align-items:flex-end;gap:6px;height:210px;margin-top:22px}.slabs div{flex:1;text-align:center;font-weight:600;font-size:15px}
+.slabs i{display:block;background:var(--bar);margin-top:4px}.slabs .on i{background:var(--pink)}
+.slabl{display:flex;gap:6px;font-size:13px;text-align:center;margin-top:6px}.slabl span{flex:1}
+.learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:30px}.learn svg{width:130px;height:84px;display:block;margin-bottom:8px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
+.posts article{background:var(--bg);color:var(--ink);border-radius:14px;padding:20px;display:flex;flex-direction:column}.posts p{white-space:pre-line}.posts .btn{margin-top:auto}
+table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+ul{padding-left:20px;margin:.6em 0}li{margin:.4em 0}
+footer{padding-block:34px!important}
+@media(max-width:820px){.hero .in,.two,.learn,.posts{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-top:44px}header .in{display:block}.logo{display:block;padding:12px 0 2px}nav{margin:0 -11px}nav a{padding:10px 8px 12px}nav{margin:0 -8px!important}html{scroll-padding-top:100px}}
+@media(max-width:600px){#srcs thead{display:none}#srcs tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}#srcs td{display:block;border:0;padding:2px 0}#srcs td:first-child{font-weight:700}}
+</style></head><body>
+<header><div class="in"><a class="logo" href="#home">Sashroy <span lang="bn">সাশ্রয়</span></a>
+<nav aria-label="Main"><a href="#find">Find</a><a href="#compare">Compare</a><a href="#calculator">Calculator</a><a href="#learn">Learn</a><a href="#share">Share</a><a href="#about">About</a></nav></div></header>
+
+<main>
+<section class="wall hero" id="home"><div class="in">
+<div class="txt"><h1>The same breeze for less than half the electricity</h1>
+<p>A BLDC ceiling fan moves about as much air as a regular one on 35 watts instead of 80. Find efficient appliances that fit your budget, and see what they save on your own bill.</p>
+<fieldset class="seg"><legend>Switch the fan and watch the meter</legend>
+<input type="radio" name="hf" id="hf-reg" value="80"><label for="hf-reg">Regular, 80 W</label>
+<input type="radio" name="hf" id="hf-bldc" value="35" checked><label for="hf-bldc">BLDC, 35 W</label></fieldset><p class="small" style="font-size:15px">Meter shown for 12 hours a day in a home that uses 350 units a month.</p>
+<a class="btn" href="#find">Find an appliance</a></div>
+<svg viewBox="0 0 660 600" role="img" aria-label="A turquoise room with a spinning ceiling fan, a window over city rooftops, a bed and an electricity meter">
+<rect x="-3000" y="500" width="6000" height="300" fill="var(--wall2)"/>
+<g><rect x="48" y="212" width="262" height="218" rx="4" fill="var(--wood)"/><rect x="62" y="226" width="234" height="190" fill="var(--sky)"/>
+<circle cx="232" cy="276" r="24" fill="var(--lamp)"/>
+<path d="M62 330h34v-26h42v18h36v-36h46v30h32v-14h44v114H62z" fill="var(--far)"/>
+<path d="M62 368h50v-18h48v26h40v-40h52v28h44v52H62z" fill="var(--near)"/>
+<rect x="212" y="314" width="28" height="22" rx="4" fill="var(--near)"/><path d="M122 350v-24M112 332h20M116 326h12" stroke="var(--near)" stroke-width="3"/>
+<g fill="var(--lamp)"><rect x="76" y="380" width="10" height="13"/><rect x="128" y="366" width="10" height="13"/><rect x="214" y="352" width="10" height="13"/><rect x="232" y="352" width="10" height="13"/><rect x="266" y="380" width="10" height="13"/></g>
+<path d="M107 226v190M151 226v190M207 226v190M251 226v190" stroke="var(--wood)" stroke-width="4"/>
+<path d="M40 206h52c4 80-8 150-30 236H34c12-80 10-160 6-236zM318 206h-52c-4 80 8 150 30 236h28c-12-80-10-160-6-236z" fill="var(--pink)"/><path d="M62 206c4 90-4 160-14 236M296 206c-4 90 4 160 14 236" stroke="#0003" stroke-width="7" fill="none"/>
+<rect x="26" y="198" width="306" height="10" rx="5" fill="var(--wood)"/></g>
+<g><rect x="452" y="226" width="164" height="204" rx="12" fill="#0002" transform="translate(9 10)"/><rect x="452" y="226" width="164" height="204" rx="12" fill="var(--white)"/><rect x="452" y="402" width="164" height="28" rx="12" fill="var(--shade)"/>
+<rect x="468" y="244" width="132" height="84" rx="6" fill="#c9dba4"/><g fill="#16260c" font-family="Hind Siliguri,sans-serif" text-anchor="middle"><text id="mw" x="534" y="285" font-size="36" font-weight="700">35 W</text><text id="mt" x="534" y="314" font-size="19" font-weight="600">৳127 a month</text></g>
+<text x="534" y="354" text-anchor="middle" font-size="15" fill="#0c2f33" font-family="Hind Siliguri,sans-serif">Fan’s share of bill</text>
+<g fill="#7d9a99"><rect x="484" y="368" width="24" height="16" rx="3"/><rect x="522" y="368" width="24" height="16" rx="3"/><rect x="560" y="368" width="24" height="16" rx="3"/></g><path d="M534 430v70" stroke="var(--shade)" stroke-width="7"/></g>
+<g><ellipse cx="300" cy="582" rx="290" ry="13" fill="#0003"/><path d="M36 456h16v124H36zM560 494h16v86h-16z" fill="var(--wood)"/><rect x="44" y="522" width="526" height="30" fill="var(--wood)"/>
+<path d="M50 494q0-16 18-16h480q22 0 22 20v26H50z" fill="var(--white)"/><path d="M190 474h360q24 0 24 24v44q-96 14-192 0t-192 0z" fill="var(--pink)"/><path d="M204 524q90 14 178 2t178 0" stroke="var(--sun)" stroke-width="5" stroke-dasharray="10 8" fill="none"/>
+<g fill="var(--sun)"><circle cx="250" cy="498" r="8"/><circle cx="330" cy="498" r="8"/><circle cx="410" cy="498" r="8"/><circle cx="490" cy="498" r="8"/></g><rect x="66" y="454" width="108" height="32" rx="15" fill="var(--sun)"/><path d="M72 476q50 12 96 0" stroke="#0002" stroke-width="5" fill="none"/></g>
+<g><path d="M322 0h28l-6 18h-16z" fill="var(--shade)"/><rect x="332" y="10" width="8" height="84" fill="var(--white)"/>
+<g transform="translate(336 122) scale(1 .26)"><g class="spin" id="blades"></g></g>
+<path d="M288 106q0-18 48-18t48 18v14q0 24-48 24t-48-24z" fill="var(--white)"/><path d="M288 116q48 18 96 0v6q-6 22-48 22t-48-22z" fill="var(--shade)"/><ellipse cx="336" cy="138" rx="20" ry="5" fill="var(--pink)"/></g>
+</svg></div></section>
+
+<section class="band" id="find"><div class="in"><h2>Find one that fits your home</h2>
+<p class="soft">Set your budget and how you use it. Every saving below updates using the current household tariff.</p>
+<fieldset class="seg" id="tabs"><legend>What are you looking for?</legend>
+<input type="radio" name="cat" id="t-fan" value="fan" checked><label for="t-fan">Ceiling fans</label>
+<input type="radio" name="cat" id="t-led" value="led"><label for="t-led">Light bulbs</label>
+<input type="radio" name="cat" id="t-ac1" value="ac1"><label for="t-ac1">1 ton AC</label>
+<input type="radio" name="cat" id="t-ac15" value="ac15"><label for="t-ac15">1.5 ton AC</label>
+<input type="radio" name="cat" id="t-fridge" value="fridge"><label for="t-fridge">Fridges</label></fieldset>
+<div class="ctl">
+<div><label for="bud">Budget for each <output id="budo"></output></label><input type="range" id="bud"></div>
+<div><label for="units">Home’s monthly use <output id="unitso"></output></label><input type="range" id="units" min="60" max="900" step="10" value="350"></div>
+<div class="use"><label for="hrs">Hours used a day <output id="hrso"></output></label><input type="range" id="hrs" min="1" max="24" value="12"></div>
+<div class="use"><label for="mon">Months used a year <output id="mono"></output></label><input type="range" id="mon" min="1" max="12" value="9"></div>
+<div class="use"><label for="qty">How many</label><select id="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></div>
+<div class="use"><label for="mode">Your situation</label><select id="mode"><option value="own">My old one still works</option><option value="new">I am buying one anyway</option></select></div>
+<div><label for="sort">Sort by</label><select id="sort"><option value="price">Lowest price</option><option value="save" id="sortsave">Biggest saving</option><option value="off">Biggest discount</option></select></div>
+<div><label class="chk" for="disc" style="margin-top:26px"><input type="checkbox" id="disc">Only show discounted</label></div>
+</div>
+<p id="basis" class="small soft" aria-live="polite"></p>
+<div id="cards"></div></div></section>
+
+<section class="band tint" id="compare"><div class="in"><h2 id="cmph">What it really costs over five years</h2>
+<p id="cmpn"></p><div id="bars"></div><div id="spec" style="overflow-x:auto"></div></div></section>
+
+<section class="band" id="calculator"><div class="in two">
+<div><h2>Check any two appliances</h2><p class="soft">Use the wattage printed on the label. This works for a TV, water pump, iron or anything else with a steady power draw.</p>
+<div class="fld"><div><label for="c-old">Old one, watts</label><input type="number" id="c-old" min="1" max="5000" value="80"></div><div><label for="c-new">New one, watts</label><input type="number" id="c-new" min="1" max="5000" value="35"></div>
+<div><label for="c-h">Hours a day</label><input type="number" id="c-h" min="0" max="24" value="12"></div><div><label for="c-n">How many</label><input type="number" id="c-n" min="1" max="50" value="3"></div>
+<div><label for="c-u">Monthly units on bill</label><input type="number" id="c-u" min="1" max="3000" value="350"></div><div><label for="c-p">Price of each new one, ৳</label><input type="number" id="c-p" min="0" value="4650"></div></div>
+<div aria-live="polite" style="margin-top:28px"><div class="big" id="c-res" style="color:var(--pink)"></div><p id="c-txt"></p></div></div>
+<div><h2>Why the last units cost the most</h2><p class="soft">Household electricity is priced in steps. When you use less, you drop the most expensive units first. Pink marks the steps you reach.</p>
+<div class="slabs" id="slabs"></div><div class="slabl" id="slabl"></div><p class="small soft">Taka per unit before 5% VAT, with units used in a month below. If you use 50 units or fewer, every unit costs ৳4.63.</p><p id="billt" style="font-weight:600"></p></div>
+</div></section>
+
+<section class="band tint" id="learn"><div class="in"><h2>What to look for before you buy</h2><div class="learn">
+<div><svg viewBox="0 0 200 108" class="i-fan"></svg><h3>Fans: ask for BLDC</h3><p>A regular fan uses an induction motor, which loses energy pushing current through its rotor. A BLDC (brushless direct current) motor uses permanent magnets and an electronic controller, so less is wasted as heat.</p><ul><li>Look for 30 to 40 W at full speed. Regular fans are often 75 to 85 W.</li><li>Compare air delivery in m³/min. More than 210 suits most bedrooms.</li><li>Check the circuit warranty separately. It is often shorter than the motor’s.</li></ul></div>
+<div><svg viewBox="0 0 200 108" class="i-ac"></svg><h3>Air conditioners: ask for inverter</h3><p>A regular AC runs its compressor at full power, stops, then starts again. An inverter slows down once the room is cool. The saving comes from long running hours, so it is small if you only cool a room briefly.</p><ul><li>Match the size to the room. An oversized AC wastes money upfront.</li><li>Set 25 or 26 °C and use a fan with it.</li><li>Clean the filters regularly in the hot season.</li></ul></div>
+<div><svg viewBox="0 0 200 108" class="i-led"></svg><h3>Bulbs: compare lumens</h3><p>Watts tell you what a bulb consumes, and lumens tell you how bright it is. A 9 W LED at 900 lumens is brighter than a typical 60 W filament bulb.</p><ul><li>Aim for 100 lumens per watt or better.</li><li>Replace the bulbs that stay on longest first.</li><li>Keep the box. Sellers often need it for the warranty.</li></ul></div>
+<div><svg viewBox="0 0 200 108" class="i-fridge"></svg><h3>Fridges: ask for yearly kWh</h3><p>A fridge runs all day and night, but star ratings and compressor watts don’t tell you what it will use. Ask the shop for the kWh per year of the exact model.</p><ul><li>Choose the smallest size that suits your family.</li><li>Leave space behind it so heat can escape.</li><li>Check the door seal. A slip of paper should not slide out easily.</li></ul></div>
+</div></div></section>
+
+<section class="band pinkb" id="share"><div class="in"><h2>Tell someone who hasn’t heard of BLDC</h2><p>Ready-to-post messages for Facebook, WhatsApp or a noticeboard.</p><div class="posts" id="posts"></div><p id="copied" aria-live="polite"></p></div></section>
+
+<section class="band" id="about"><div class="in"><div class="two"><div><h2>Why this site exists</h2><p>Many households choose an appliance by its price tag, because the electricity it will use is rarely shown beside it. Sashroy (সাশ্রয়, “savings”) puts both numbers in one place, so people can decide for themselves.</p><p>It began as a student project at BRAC University, for proposal to the university’s Centre for Climate Change and Environmental Research (C3ER). C3ER has not reviewed or endorsed it.</p></div>
+<div><h2>About the discounts</h2><p>Discounts shown here are the retailers’ own public offers. Sashroy has no partner deals yet and earns nothing from these links. Agreeing discounts with retailers is the next goal.</p><p>Prices were checked on 26 December 2026 and can change at any time. Confirm the price, model and warranty with the shop before paying.</p></div></div>
+<h3 style="margin-top:44px">Where the numbers come from</h3>
+<table id="srcs"><thead><tr><th>Figure</th><th>How it is used</th><th>Source</th></tr></thead><tbody>
+<tr><td>Household tariff</td><td>Low-voltage residential rates from the June 2026 bill, plus 5% VAT. The fixed demand charge is left out because it doesn’t change with use.</td><td><a href="https://ebill.info.bd/">ebill.info.bd</a>, <a href="https://thefinancialexpress.com.bd/views/views/power-tariff-adjustment-alone-will-not-reduce-subsidy-burdens">The Financial Express</a></td></tr>
+<tr><td>Regular fan</td><td>80 W and ৳3,731 (Click Crown 56″). A Vision 80 W fan is listed at 220 m³/min, against 225 for the Click BLDC.</td><td><a href="https://lmelectronics.com.bd/product/click-crown-ceiling-fan-56-ivory">LM Electronics</a>, <a href="https://www.rokomari.com/electronics/366901/vision-super-ceiling-fan-ivory-56-inch">Rokomari</a></td></tr>
+<tr><td>AC running power</td><td>Averages while running: 0.7 against 1.1 kW for 1 ton, 1.1 against 1.7 kW for 1.5 ton. These are a retailer’s estimates, not test results for each model.</td><td>TechLand, <a href="https://www.techlandbd.com/one-ton-ac">1 ton</a> and <a href="https://www.techlandbd.com/one-and-half-ton-ac">1.5 ton</a></td></tr>
+<tr><td>Filament bulbs</td><td>LEDs of 9, 12 and 15 W are compared with 60, 75 and 100 W filament bulbs, by approximate brightness.</td><td>Common brightness equivalents</td></tr>
+<tr><td>Carbon</td><td>0.696 kg of CO₂ for each unit of grid electricity, 2025 average.</td><td><a href="https://ecoki.com/data/electricity-mix-by-country/bangladesh/">Ember and Energy Institute data, via Ecoki</a></td></tr>
+</tbody></table></div></section>
+</main>
+<footer class="band wall"><div class="in"><strong>Sashroy</strong><p class="small">Savings are estimates. Your result depends on the model, the weather, your voltage and how you use it.</p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),tk=n=>'৳'+Math.round(n).toLocaleString('en-IN'),nf=n=>Math.round(n).toLocaleString('en-IN');
+const S=[[75,5.26],[200,8.5],[300,9.1],[400,9.62],[600,15.01],[1e9,17.35]];
+const bill=u=>{if(u<=50)return u*4.63*1.05;let t=0,a=0;for(const[b,r]of S){if(u>a)t+=(Math.min(u,b)-a)*r;a=b}return t*1.05};
+const cost=(U,k)=>bill(U)-bill(Math.max(0,U-k));
+const blade='<path d="M34-15C100-30 220-36 268-22q16 22 0 44C220 34 100 26 34 15z" fill="var(--white)"/><path d="M34 4C120 14 220 16 274 6q0 8-6 16C220 34 100 26 34 15z" fill="var(--shade)"/><path d="M226-32l20 2v58l-20 4z" fill="var(--pink)"/>';
+$('blades').innerHTML=[15,135,255].map(a=>`<g transform="rotate(${a})">${blade}</g>`).join('');
+const pic={fan:`<rect x="97" y="0" width="6" height="40" fill="var(--white)"/><g transform="translate(100 54) scale(.34 .12)">${[20,140,260].map(a=>`<g transform="rotate(${a})">${blade}</g>`).join('')}</g><path d="M82 46q0-8 18-8t18 8v8q0 10-18 10t-18-10z" fill="var(--white)"/><path d="M82 52q18 8 36 0v3q-3 9-18 9t-18-9z" fill="var(--shade)"/>`,
+led:'<path d="M100 6c-25 0-40 17-40 37 0 16 11 24 16 33h48c5-9 16-17 16-33 0-20-15-37-40-37z" fill="var(--lamp)"/><path d="M118 12c14 8 18 32 4 48" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M76 76h48l-7 14H83z" fill="var(--white)"/><path d="M86 90h28v14H86z" fill="var(--shade)"/><path d="M86 96h28" stroke="var(--soft)" stroke-width="2"/>',
+ac:'<rect x="14" y="18" width="172" height="58" rx="9" fill="var(--white)"/><path d="M14 58h172v9q0 9-9 9H23q-9 0-9-9z" fill="var(--shade)"/><path d="M28 66h144" stroke="var(--soft)" stroke-width="4"/><circle cx="168" cy="34" r="4" fill="var(--pink)"/><path d="M50 86q8 8 0 18M100 86q8 8 0 18M150 86q8 8 0 18" stroke="var(--white)" stroke-width="5" fill="none" stroke-linecap="round"/>',
+fridge:'<rect x="70" y="2" width="60" height="102" rx="6" fill="var(--white)"/><path d="M116 2h8q6 0 6 6v90q0 6-6 6h-8z" fill="var(--shade)"/><path d="M70 38h60" stroke="var(--soft)" stroke-width="2"/><path d="M78 18v13M78 46v24" stroke="var(--pink)" stroke-width="4" stroke-linecap="round"/>'};
+pic.ac1=pic.ac15=pic.ac;for(const k of['fan','led','ac','fridge'])document.querySelector('.i-'+k).innerHTML=pic[k];
+const L='https://lmelectronics.com.bd/product/',B='https://www.bdstall.com/details/',R='https://www.rokomari.com/electronics/';
+// name, price, regular price, watts while running, facts, shop, link, old watts (bulbs)
+const C={
+fan:{max:8000,step:250,h:12,m:9,w:80,bp:3731,old:'regular 80 W fan',p:[
+['Click BLDC 56″',4650,5300,35,'35 W, 225 m³/min air, 3 year warranty','LM Electronics',L+'click-bldc-ceiling-fan-56-price-in-bangladesh'],
+['Walton Comfort BLDC 48″',5271,5990,30,'30 W, 210 m³/min air, 5 year replacement, 2 year circuit','LM Electronics',L+'walton-bldc-comfort-ceiling-fan-48'],
+['Walton Super Saver BLDC 56″',5711,6490,35,'35 W, 230 m³/min air, 5 year replacement, 2 year circuit','LM Electronics',L+'walton-bldc-super-saver-ceiling-fan-56'],
+['Walton Marigold BLDC 52″',6327,7190,35,'35 W, 240 m³/min air, 5 year replacement, 2 year circuit','LM Electronics',L+'walton-bldc-super-saver-marigold-ceiling-fan-52']]},
+led:{max:500,step:20,h:5,m:12,old:'filament bulb',p:[
+['Bright LED 12 W',140,0,12,'1,125 lumens, warranty not listed','BDStall',B+'bright-12-watt-1125-lumen-led-bulb-94180/',75],
+['Super Star Lux LED 9 W',325,0,9,'About 900 lumens, pin (B22), 2 year warranty','Rokomari',R+'365576/super-star-led-lux-eye-safe-ac-led-9w-daylight-bulb-b22-pin',60],
+['Super Star Lux LED 12 W',399,0,12,'About 1,200 lumens, screw (E27), 2 year warranty','Rokomari',R+'365579/super-star-led-lux-eye-safe-ac-led-12w-daylight-bulb-e27-patch',75],
+['Super Star Lux LED 15 W',439,0,15,'About 1,500 lumens, screw (E27), 2 year warranty','Rokomari',R+'365581/super-star-led-lux-eye-safe-ac-led-15w-daylight-bulb-e27-patch',100]]},
+ac1:{max:60000,step:1000,h:6,m:6,w:1100,bp:47790,old:'regular 1 ton AC',p:[
+['Haier CleanCool HSU-12',36900,0,700,'Inverter, 12,000 BTU, 1,200 W rated','BDStall sellers',B+'haier-hsu-12-1-ton-cleancool-inverter-ac-86917/'],
+['Gree Zeno GS-12XZNA3V',38500,0,700,'Inverter, 1 ton','BDStall sellers',B+'gree-zeno-gs12xzna3v-1-ton-zeno-inverter-ac-143840/'],
+['Vision 3D Pro APCI',51570,0,700,'Inverter, 1 ton split','TechLand','https://www.techlandbd.com/one-ton-ac'],
+['Gree Cosmo GS-12XCOA3V',52900,0,700,'Dual DC inverter, 1 ton split','TechLand','https://www.techlandbd.com/one-ton-ac']]},
+ac15:{max:60000,step:1000,h:6,m:6,w:1700,bp:46000,old:'regular 1.5 ton AC',p:[
+['Midea MSI-18CRN-AF9',35000,0,1100,'Inverter, 1.5 ton','BDStall sellers',B+'midea-15-ton-msi-18crn-af9-inverter-ac-92197/'],
+['Gree Pular GS-18XPUV32',40990,0,1100,'Inverter, 18,000 BTU, 1,640 W rated','BDStall sellers',B+'gree-gs-18xpuv32-pular-split-inverter-air-conditioner-78709/'],
+['Haier CleanCool HSU-18',44800,0,1100,'Inverter, 18,000 BTU','BDStall sellers',B+'haier-hsu-18cleancool-15-ton-inverter-ac-90802/'],
+['Gree Cosmo GS-18XCOA3V',52000,0,1100,'Inverter, 1.5 ton split','BDStall sellers',B+'gree-gs-18xcoa3v-cosmo-split-15-ton-inverter-ac-143898/']]},
+fridge:{max:60000,step:1000,p:[
+['Walton WFE-3A2 312 L',41654,50190,0,'Inverter, 312 litres','Apple Gadgets','https://www.applegadgetsbd.com/product/walton-wfe-3a2-gden-xx-refrigerator'],
+['Walton WNM-2A7 217 L',48000,0,0,'Inverter, no-frost, listed as 5 star, 12 year compressor warranty','Star Tech','https://www.startech.com.bd/walton-wnm-2a7-gehe-xx-inverter-refrigerator'],
+['Walton WFC-3F5 380 L',48500,0,0,'Inverter, listed as 5 star','BDStall sellers',B+'walton-wfc-3f5-gdeh-dd-380l-inverter-refrigerator-132733/']]}};
+let cat='fan',sel=[0,2];
+const val=i=>+$(i).value||0,off=p=>p[2]?Math.round((1-p[1]/p[2])*100):0;
+function calc(c,p){const h=val('hrs')*30/1000*val('qty'),ok=(p[7]||c.w)*h,nk=p[3]*h,U=Math.max(val('units'),ok),m=val('mon');
+ const y=(cost(U,ok)-cost(U,nk));const s=bill(U)-bill(U-(ok-nk));return{ok,nk,U,yr:s*m,kwh:(ok-nk)*m,oc:cost(U,ok)*m,nc:(cost(U,ok)-s)*m}}
+const span=y=>{const m=Math.ceil(y*12);if(m<=1)return'about a month';if(m<24)return m+' months';return(Math.round(y*10)/10)+' years'};
+function pay(c,p,r){const own=$('mode').value==='own'||!c.bp,d=(p[1]-(own?0:c.bp))*val('qty');if(d<=0)return'Already costs less than a regular one';return'Pays for '+(own?'itself':'the extra cost')+' in '+span(d/r.yr)}
+function setCat(k){cat=k;const c=C[k];sel=k==='fridge'?[0,2]:[0,1];if(k==='fan')sel=[0,2];$('bud').min=c.step;$('bud').step=c.step;$('bud').max=c.max;$('bud').value=c.max;if(c.h){$('hrs').value=c.h;$('mon').value=c.m}draw()}
+function draw(){const c=C[cat],fr=cat==='fridge';
+ document.querySelectorAll('.use').forEach(e=>e.hidden=fr);$('sortsave').disabled=fr;if(fr&&$('sort').value==='save')$('sort').value='price';
+ $('budo').textContent='up to '+tk(val('bud'));$('unitso').textContent=val('units')+' units';$('hrso').textContent=val('hrs');$('mono').textContent=val('mon');
+ let l=c.p.map((p,i)=>({p,i,r:fr?0:calc(c,p)})).filter(x=>x.p[1]<=val('bud')&&(!$('disc').checked||x.p[2]));
+ const so=$('sort').value;l.sort((a,b)=>so==='save'?b.r.yr-a.r.yr:so==='off'?off(b.p)-off(a.p)||a.p[1]-b.p[1]:a.p[1]-b.p[1]);
+ const maxk=fr?0:Math.max(...c.p.map(p=>calc(c,p).ok));
+ $('basis').textContent=fr?'These listings don’t publish yearly kWh, so we don’t estimate savings for fridges. Ask the shop for that figure before choosing.':'Compared with a '+c.old+(cat==='led'?' of similar brightness':'')+'.'+(cat.startsWith('ac')?' AC savings use the average for this size, so models here differ only in price. Marketplace prices are starting prices and depend on the seller, condition and warranty.':'')+(maxk>val('units')?' This much use alone comes to '+nf(maxk)+' units a month, so we priced it at that level.':'');
+ $('cards').innerHTML=l.map(({p,i,r})=>`<article><div class="pic">${p[2]?`<span class="off">${off(p)}% off</span>`:''}<svg viewBox="0 0 200 108" aria-hidden="true">${pic[cat]}</svg></div><div class="bd"><h3>${p[0]}</h3><div class="price">${tk(p[1])}${p[2]?`<s>${tk(p[2])}</s>`:''}</div><p class="small soft">${p[4]}</p><div class="res">${fr?'Yearly kWh not published':`About <b>${tk(r.yr)}</b> saved a year<br><span class="small">${pay(c,p,r)}<br>${nf(r.kwh*.696)} kg less CO₂ a year</span>`}</div><label class="chk"><input type="checkbox" id="cmp-${cat}-${i}" data-i="${i}" ${sel.includes(i)?'checked':''}>Compare</label><a class="btn" href="${p[6]}" target="_blank" rel="noopener">View at ${p[5]}</a></div></article>`).join('')||`<p>Nothing matches. ${$('disc').checked&&!c.p.some(p=>p[2])?'We found no advertised discounts in this category.':'Try raising your budget or clearing the discount filter.'}</p>`;
+ comp(c,fr)}
+function comp(c,fr){const s=[...sel].sort((a,b)=>a-b).map(i=>c.p[i]),n=val('qty');
+ $('cmph').textContent=fr?'Compare fridges side by side':'What it really costs over five years';
+ if(!s.length){$('cmpn').textContent='Tick “Compare” on up to three products above.';$('bars').innerHTML=$('spec').innerHTML='';return}
+ const own=$('mode').value==='own';
+ if(fr){$('cmpn').textContent='Purchase price only, because running cost can’t be estimated without the yearly kWh.';$('bars').innerHTML=''}
+ else{const rows=[];const seen={};for(const p of s){const r=calc(c,p),w=p[7]||c.w;if(!seen[w]){seen[w]=1;rows.push([cat==='led'?w+' W filament bulb':'Regular '+c.old.replace('regular ',''),own||!c.bp?0:c.bp*n,r.oc*5,0])}rows.push([p[0],p[1]*n,r.nc*5,1])}
+ const mx=Math.max(...rows.map(r=>r[1]+r[2]));
+ $('cmpn').textContent='Dark is the purchase price, colour is the electricity. '+(own||!c.bp?'The old one counts as already paid for'+(cat==='led'?', and replacement bulbs are not counted.':'.'):'All of them are bought new.')+' Change this with the controls above.';
+ $('bars').innerHTML=rows.map(r=>`<div class="row ${r[3]?'eff':''}"><div class="top"><span>${r[0]}${n>1?' × '+n:''}</span><span>${tk(r[1]+r[2])}</span></div><div class="track"><i class="p1" style="width:${r[1]/mx*100}%"></i><i class="p2" style="width:${r[2]/mx*100}%"></i></div></div>`).join('')}
+ $('spec').innerHTML=`<table><thead><tr><th>Product</th><th>Price</th><th>Details</th></tr></thead><tbody>${s.map(p=>`<tr><td><b>${p[0]}</b></td><td>${tk(p[1])}</td><td>${p[4]}</td></tr>`).join('')}</tbody></table>`}
+function hero(){const w=$('hf-reg').checked?80:35;$('mw').textContent=w+' W';$('mt').textContent=tk(cost(350,w*.36))+' a month'}
+function cal(){const n=val('c-n'),k=val('c-h')*30/1000*n,o=val('c-old')*k,w=val('c-new')*k,U=Math.max(val('c-u'),o),d=bill(U)-bill(U-Math.max(0,o-w)),P=val('c-p')*n;
+ if(w>=o){$('c-res').textContent='No saving';$('c-txt').textContent='The new one uses as much electricity as the old one, or more.'}
+ else{$('c-res').textContent=tk(d)+' a month';$('c-txt').textContent=`That is ${nf(o-w)} fewer units and ${nf((o-w)*.696)} kg less CO₂ each month.`+(P?` ${tk(P)} would be paid back after ${span(P/d/12)} of use.`:'')+(o>val('c-u')?` This use is more than the bill you entered, so it is priced at ${nf(o)} units.`:'')}
+ const u=val('c-u'),a=[0,75,200,300,400,600];
+ $('slabs').innerHTML=S.map(([,r],i)=>`<div class="${u>a[i]&&u>50?'on':''}">${r.toFixed(2)}<i style="height:${r/17.35*175}px"></i></div>`).join('');
+ $('billt').textContent=`${nf(u)} units comes to about ${tk(bill(u))} a month with VAT, before the demand charge.`}
+$('slabl').innerHTML=['1–75','76–200','201–300','301–400','401–600','601+'].map(t=>`<span>${t}</span>`).join('');
+const posts=[['English','Your ceiling fan may be using twice the electricity it needs.\n\nA regular fan draws about 80 watts. A BLDC fan gives a similar breeze on about 35.\n\nBefore you buy your next fan, ask the shop: “Is it BLDC?”','en'],['বাংলা','আপনার সিলিং ফ্যান কি দরকারের চেয়ে দ্বিগুণ বিদ্যুৎ খরচ করছে?\n\nসাধারণ ফ্যান চলে প্রায় ৮০ ওয়াটে। প্রায় একই বাতাস দিতে বিএলডিসি (BLDC) ফ্যানের লাগে প্রায় ৩৫ ওয়াট।\n\nপরের ফ্যানটি কেনার আগে দোকানে জিজ্ঞেস করুন: “এটা কি BLDC?”','bn'],['For a noticeboard','Two prices on every appliance:\n\n1. What you pay the shop today.\n2. What you pay for electricity every month.\n\nCheck the watts and ask for the yearly kWh before you choose.','en']];
+$('posts').innerHTML=posts.map((p,i)=>`<article><h3>${p[0]}</h3><p lang="${p[2]}">${p[1]}</p><button class="btn" data-c="${i}">Copy text</button></article>`).join('');
+$('posts').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(posts[b.dataset.c][1]);b.textContent='Copied';setTimeout(()=>b.textContent='Copy text',1800)}catch{$('copied').textContent='Copying was blocked. Select the text and copy it by hand.'}});
+$('tabs').addEventListener('change',e=>setCat(e.target.value));
+document.querySelector('.ctl').addEventListener('input',draw);
+$('cards').addEventListener('change',e=>{const i=+e.target.dataset.i;if(e.target.checked){sel.push(i);if(sel.length>3){const d=sel.shift(),x=$('cmp-'+cat+'-'+d);if(x)x.checked=false}}else sel=sel.filter(x=>x!==i);comp(C[cat],cat==='fridge')});
+document.querySelector('.hero').addEventListener('change',hero);$('calculator').addEventListener('input',cal);
+const save=()=>({cat,sel,v:['bud','units','hrs','mon','qty','mode','sort','c-old','c-new','c-h','c-n','c-u','c-p'].map(i=>[i,$(i).value]),d:$('disc').checked});
+const start=d=>{const ok=d&&C[d.cat];if(ok)$('t-'+d.cat).checked=true;setCat(ok?d.cat:'fan');if(ok){d.v.forEach(([i,v])=>$(i).value=v);$('disc').checked=d.d;sel=d.sel;draw()}hero();cal()};
+start();const h=window.claude?.hot;h?.snapshot?.(save);h?.ready?.(d=>{if(d&&d.cat)start(d)});
+}</script></body></html>
