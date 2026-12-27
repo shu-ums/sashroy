@@ -63,6 +63,12 @@ class Tests(unittest.TestCase):
         u.refresh(p, seen(), "2026-12-29")
         self.assertTrue(p["available"])
 
+    def test_stated_colour(self):
+        if not u.photo_colour:
+            self.skipTest("needs Pillow")
+        self.assertEqual(u.photo_colour.from_text("Color: Off White Size: 1400mm"), "offwhite")
+        self.assertIsNone(u.photo_colour.from_text("Color: White, Brown Size: 1250mm"))
+
     def test_unusable_price_keeps_old(self):
         p = listed()
         self.assertFalse(u.refresh(p, seen(price=1), "2026-12-27"))

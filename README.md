@@ -18,7 +18,7 @@ The update:
 - hides a product if its shop can't be read for 14 days
 - follows each shop's `robots.txt`, and doesn't work around shops that block automated visits
 
-Product pictures are drawn by `art()` in `index.html`: each brand has its own colour and pattern (`BRANDS`), new brands get one automatically, and details such as a light kit or two doors come from the product's name.
+Product pictures are drawn by `art()` in `index.html`: each brand has its own background (`BRANDS`), new brands get one automatically, and details such as a light kit or two doors come from the product's name. The product is drawn in its real colour, stored as `color` in `data/products.json`. New products get theirs from the shop's text or photo (`scripts/photo_colour.py`); correct a wrong one by editing `color` to one of the names in `COL`.
 
 To add another shop, add its category page to `LISTINGS` and its address to `SHOPS` in `index.html`.
 

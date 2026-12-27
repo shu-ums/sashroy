@@ -15,6 +15,11 @@ import urllib.request
 import urllib.robotparser
 from pathlib import Path
 
+try:
+    import photo_colour
+except ImportError:  # Pillow is missing: products keep the default white
+    photo_colour = None
+
 DATA = Path(__file__).resolve().parent.parent / "data" / "products.json"
 AGENT = "Mozilla/5.0 (compatible; daily-price-check/1.0)"
 DELAY = 1.5           # seconds between requests
@@ -107,7 +112,17 @@ def parse_product(page):
     beside = plain(page[heading.start():])[:1000] if heading else ""
     labelled = r"\b(?:stock|availability|status)\s*:\s*(?:out|sold|stock out|discontinued|up.?coming)"
     out = bool(SOLD_OUT.search(stock) or SOLD_OUT.search(beside) or re.search(labelled, plain(page), re.I))
-    return {"name": name, "price": price, "regular": regular_price(page, price, offer), "out": out, "text": plain(page)}
+    return {"name": name, "price": price, "regular": regular_price(page, price, offer), "out": out, "text": plain(page),
+            "photo": photo_address(ld, page)}
+
+
+def photo_address(ld, page):
+    image = ld.get("image")
+    while isinstance(image, list):
+        image = image[0] if image else None
+    if isinstance(image, dict):
+        image = image.get("url") or image.get("contentUrl")
+    return image or meta(page, "og:image")
 
 
 def regular_price(page, price, offer):
@@ -252,15 +267,35 @@ class Web:
         return self.robots[root].can_fetch(AGENT, url)
 
     def read(self, url):
+        return self.fetch(url).decode("utf-8", "replace")
+
+    def fetch(self, url):
         time.sleep(DELAY)
         request = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": "text/html,*/*"})
         with urllib.request.urlopen(request, timeout=30) as response:
-            return response.read(6_000_000).decode("utf-8", "replace")
+            return response.read(6_000_000)
 
     def get(self, url):
         if not self.allowed(url):
             raise PermissionError("not allowed by the shop's robots.txt, or it couldn't be read")
         return self.read(url)
+
+
+def colour(web, page, url, category):
+    """The product's real colour from the shop's text or photo, or None if we can't tell."""
+    if not photo_colour:
+        return None
+    # Shops that list several fan colours are caught by the photo instead.
+    stated = photo_colour.from_text(page["text"])
+    if stated or not page["photo"]:
+        return stated
+    address = urllib.parse.urljoin(url, page["photo"])
+    try:
+        if address.startswith("https://") and web.allowed(address):
+            return photo_colour.from_photo(web.fetch(address), category)
+    except Exception as e:  # a bad photo should never stop the price update
+        print(f"No colour from {address}: {e}")
+    return None
 
 
 def main():
@@ -306,7 +341,8 @@ def main():
         for url in candidates[:MAX_NEW_PAGES]:
             known.add(url.rstrip("/"))
             try:
-                item = new_product(parse_product(web.get(url)), url, shop, today)
+                page = parse_product(web.get(url))
+                item = new_product(page, url, shop, today)
             except (OSError, ValueError) as e:
                 log.append(f"{e}: {url}")
                 continue
@@ -319,9 +355,10 @@ def main():
             if key in names or shown >= MAX_PER_CATEGORY:
                 continue
             names.add(key)
+            item["color"] = colour(web, page, url, item["category"]) or "white"
             products.append(item)
             added += 1
-            log.append(f"Added: {item['name']} at {item['price']} ({item['facts']})")
+            log.append(f"Added: {item['name']} at {item['price']} ({item['facts']}, {item['color']})")
 
     summary = f"{checked} listed products checked, {added} new products added."
     print("\n".join(log + [summary]))
