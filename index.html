@@ -54,6 +54,7 @@ select,input[type=number]{width:100%;min-height:46px;margin-top:6px;font:500 16p
 #cards article{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
 .pic{background:var(--wall);height:128px;display:grid;place-items:center;position:relative}.pic svg{height:108px;width:200px}
 .off{position:absolute;left:12px;top:12px;background:var(--sun);color:#2b2100;font-weight:700;font-size:14px;padding:3px 9px;border-radius:6px}
+.off.new{left:auto;right:12px;background:var(--pink);color:var(--onpink)}
 .bd{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}.bd h3{font-size:20px}
 .price{font:700 27px/1.1 "Baloo Da 2",sans-serif;margin:10px 0 0}.price s{font:400 15px "Hind Siliguri",sans-serif;color:var(--soft);margin-left:6px}
 .res{background:var(--tint);border-radius:9px;padding:10px 12px;margin:12px 0}.res b{color:var(--pink);font-size:19px}
@@ -153,7 +154,7 @@ footer{padding-block:34px!important}
 <section class="band pinkb" id="share"><div class="in"><h2>Tell someone who hasn’t heard of BLDC</h2><p>Ready-to-post messages for Facebook, WhatsApp or a noticeboard.</p><div class="posts" id="posts"></div><p id="copied" aria-live="polite"></p></div></section>
 
 <section class="band" id="about"><div class="in"><div class="two"><div><h2>Why this site exists</h2><p>Many households choose an appliance by its price tag, because the electricity it will use is rarely shown beside it. Sashroy (সাশ্রয়, “savings”) puts both numbers in one place, so people can decide for themselves.</p><p>It began as a student project at BRAC University, for proposal to the university’s Centre for Climate Change and Environmental Research (C3ER). C3ER has not reviewed or endorsed it.</p></div>
-<div><h2>About the discounts</h2><p>Discounts shown here are the retailers’ own public offers. Sashroy has no partner deals yet and earns nothing from these links. Agreeing discounts with retailers is the next goal.</p><p>Prices were checked on 26 December 2026 and can change at any time. Confirm the price, model and warranty with the shop before paying.</p></div></div>
+<div><h2>About the discounts</h2><p>Discounts shown here are the retailers’ own public offers. Sashroy has no partner deals yet and earns nothing from these links. Agreeing discounts with retailers is the next goal.</p><p>Prices and new products are checked automatically every day. The last check was on <span id="checked">26 December 2026</span>. If a shop can’t be reached, its product shows the date of the last price we saw. Prices can change at any time. Confirm the price, model and warranty with the shop before paying.</p></div></div>
 <h3 style="margin-top:44px">Where the numbers come from</h3>
 <table id="srcs"><thead><tr><th>Figure</th><th>How it is used</th><th>Source</th></tr></thead><tbody>
 <tr><td>Household tariff</td><td>Low-voltage residential rates from the June 2026 bill, plus 5% VAT. The fixed demand charge is left out because it doesn’t change with use.</td><td><a href="https://ebill.info.bd/">ebill.info.bd</a>, <a href="https://thefinancialexpress.com.bd/views/views/power-tariff-adjustment-alone-will-not-reduce-subsidy-burdens">The Financial Express</a></td></tr>
@@ -178,7 +179,8 @@ ac:'<rect x="14" y="18" width="172" height="58" rx="9" fill="var(--white)"/><pat
 fridge:'<rect x="70" y="2" width="60" height="102" rx="6" fill="var(--white)"/><path d="M116 2h8q6 0 6 6v90q0 6-6 6h-8z" fill="var(--shade)"/><path d="M70 38h60" stroke="var(--soft)" stroke-width="2"/><path d="M78 18v13M78 46v24" stroke="var(--pink)" stroke-width="4" stroke-linecap="round"/>'};
 pic.ac1=pic.ac15=pic.ac;for(const k of['fan','led','ac','fridge'])document.querySelector('.i-'+k).innerHTML=pic[k];
 const L='https://lmelectronics.com.bd/product/',B='https://www.bdstall.com/details/',R='https://www.rokomari.com/electronics/';
-// name, price, regular price, watts while running, facts, shop, link, old watts (bulbs)
+// Fallback copy, used only if data/products.json can't be loaded. The daily update writes that file, not this list.
+// name, price, regular price, watts while running, facts, shop, link, old watts (bulbs), new, date checked if older
 const C={
 fan:{max:8000,step:250,h:12,m:9,w:80,bp:3731,old:'regular 80 W fan',p:[
 ['Click BLDC 56″',4650,5300,35,'35 W, 225 m³/min air, 3 year warranty','LM Electronics',L+'click-bldc-ceiling-fan-56-price-in-bangladesh'],
@@ -193,8 +195,8 @@ led:{max:500,step:20,h:5,m:12,old:'filament bulb',p:[
 ac1:{max:60000,step:1000,h:6,m:6,w:1100,bp:47790,old:'regular 1 ton AC',p:[
 ['Haier CleanCool HSU-12',36900,0,700,'Inverter, 12,000 BTU, 1,200 W rated','BDStall sellers',B+'haier-hsu-12-1-ton-cleancool-inverter-ac-86917/'],
 ['Gree Zeno GS-12XZNA3V',38500,0,700,'Inverter, 1 ton','BDStall sellers',B+'gree-zeno-gs12xzna3v-1-ton-zeno-inverter-ac-143840/'],
-['Vision 3D Pro APCI',51570,0,700,'Inverter, 1 ton split','TechLand','https://www.techlandbd.com/one-ton-ac'],
-['Gree Cosmo GS-12XCOA3V',52900,0,700,'Dual DC inverter, 1 ton split','TechLand','https://www.techlandbd.com/one-ton-ac']]},
+['Vision 3D Pro APCI',51570,0,700,'Inverter, 1 ton split','TechLand','https://www.techlandbd.com/vision-3d-pro-1-ton-apci-inverter-ac'],
+['Gree Cosmo GS-12XCOA3V',52900,0,700,'Dual DC inverter, 1 ton split','TechLand','https://www.techlandbd.com/gree-gs-12xcoa3v-1-ton-air-conditioner']]},
 ac15:{max:60000,step:1000,h:6,m:6,w:1700,bp:46000,old:'regular 1.5 ton AC',p:[
 ['Midea MSI-18CRN-AF9',35000,0,1100,'Inverter, 1.5 ton','BDStall sellers',B+'midea-15-ton-msi-18crn-af9-inverter-ac-92197/'],
 ['Gree Pular GS-18XPUV32',40990,0,1100,'Inverter, 18,000 BTU, 1,640 W rated','BDStall sellers',B+'gree-gs-18xpuv32-pular-split-inverter-air-conditioner-78709/'],
@@ -204,6 +206,14 @@ fridge:{max:60000,step:1000,p:[
 ['Walton WFE-3A2 312 L',41654,50190,0,'Inverter, 312 litres','Apple Gadgets','https://www.applegadgetsbd.com/product/walton-wfe-3a2-gden-xx-refrigerator'],
 ['Walton WNM-2A7 217 L',48000,0,0,'Inverter, no-frost, listed as 5 star, 12 year compressor warranty','Star Tech','https://www.startech.com.bd/walton-wnm-2a7-gehe-xx-inverter-refrigerator'],
 ['Walton WFC-3F5 380 L',48500,0,0,'Inverter, listed as 5 star','BDStall sellers',B+'walton-wfc-3f5-gdeh-dd-380l-inverter-refrigerator-132733/']]}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const SHOPS=/^https:\/\/(www\.)?(lmelectronics\.com\.bd|bdstall\.com|rokomari\.com|techlandbd\.com|applegadgetsbd\.com|startech\.com\.bd)\//;
+function load(d){const n={};for(const p of d.products){if(!p.available||!C[p.category]||!(p.price>0)||!SHOPS.test(p.url))continue;
+  const isNew=p.firstSeen>'2026-12-26'&&(Date.parse(d.updated)-Date.parse(p.firstSeen))/864e5<14;
+  (n[p.category]??=[]).push([esc(p.name),+p.price,+p.regular||0,+p.watts||0,esc(p.facts),esc(p.shop),esc(p.url),+p.replaces||undefined,isNew,p.checked<d.updated?day(p.checked):''])}
+ for(const k in C){C[k].p=(n[k]||[]).sort((a,b)=>a[1]-b[1]);C[k].max=Math.max(C[k].step,...C[k].p.map(p=>Math.ceil(p[1]/C[k].step)*C[k].step))}
+ $('checked').textContent=day(d.updated)}
 let cat='fan',sel=[0,2];
 const val=i=>+$(i).value||0,off=p=>p[2]?Math.round((1-p[1]/p[2])*100):0;
 function calc(c,p){const h=val('hrs')*30/1000*val('qty'),ok=(p[7]||c.w)*h,nk=p[3]*h,U=Math.max(val('units'),ok),m=val('mon');
@@ -216,11 +226,12 @@ function draw(){const c=C[cat],fr=cat==='fridge';
  $('budo').textContent='up to '+tk(val('bud'));$('unitso').textContent=val('units')+' units';$('hrso').textContent=val('hrs');$('mono').textContent=val('mon');
  let l=c.p.map((p,i)=>({p,i,r:fr?0:calc(c,p)})).filter(x=>x.p[1]<=val('bud')&&(!$('disc').checked||x.p[2]));
  const so=$('sort').value;l.sort((a,b)=>so==='save'?b.r.yr-a.r.yr:so==='off'?off(b.p)-off(a.p)||a.p[1]-b.p[1]:a.p[1]-b.p[1]);
- const maxk=fr?0:Math.max(...c.p.map(p=>calc(c,p).ok));
- $('basis').textContent=fr?'These listings don’t publish yearly kWh, so we don’t estimate savings for fridges. Ask the shop for that figure before choosing.':'Compared with a '+c.old+(cat==='led'?' of similar brightness':'')+'.'+(cat.startsWith('ac')?' AC savings use the average for this size, so models here differ only in price. Marketplace prices are starting prices and depend on the seller, condition and warranty.':'')+(maxk>val('units')?' This much use alone comes to '+nf(maxk)+' units a month, so we priced it at that level.':'');
- $('cards').innerHTML=l.map(({p,i,r})=>`<article><div class="pic">${p[2]?`<span class="off">${off(p)}% off</span>`:''}<svg viewBox="0 0 200 108" aria-hidden="true">${pic[cat]}</svg></div><div class="bd"><h3>${p[0]}</h3><div class="price">${tk(p[1])}${p[2]?`<s>${tk(p[2])}</s>`:''}</div><p class="small soft">${p[4]}</p><div class="res">${fr?'Yearly kWh not published':`About <b>${tk(r.yr)}</b> saved a year<br><span class="small">${pay(c,p,r)}<br>${nf(r.kwh*.696)} kg less CO₂ a year</span>`}</div><label class="chk"><input type="checkbox" id="cmp-${cat}-${i}" data-i="${i}" ${sel.includes(i)?'checked':''}>Compare</label><a class="btn" href="${p[6]}" target="_blank" rel="noopener">View at ${p[5]}</a></div></article>`).join('')||`<p>Nothing matches. ${$('disc').checked&&!c.p.some(p=>p[2])?'We found no advertised discounts in this category.':'Try raising your budget or clearing the discount filter.'}</p>`;
+ const maxk=fr?0:Math.max(0,...c.p.map(p=>calc(c,p).ok));
+ $('basis').textContent=fr?'These listings don’t publish yearly kWh, so we don’t estimate savings for fridges. Ask the shop for that figure before choosing.':'Compared with a '+c.old+(cat==='led'?' of similar brightness':'')+'.'+(cat.startsWith('ac')?' AC savings use the average for this size, so models here differ only in price.':'')+(maxk>val('units')?' This much use alone comes to '+nf(maxk)+' units a month, so we priced it at that level.':'');
+ if(c.p.some(p=>p[5].startsWith('BDStall')))$('basis').textContent+=' BDStall is a marketplace: its prices are starting prices and depend on the seller, condition and warranty.';
+ $('cards').innerHTML=l.map(({p,i,r})=>`<article><div class="pic">${p[2]?`<span class="off">${off(p)}% off</span>`:''}${p[8]?'<span class="off new">New</span>':''}<svg viewBox="0 0 200 108" aria-hidden="true">${pic[cat]}</svg></div><div class="bd"><h3>${p[0]}</h3><div class="price">${tk(p[1])}${p[2]?`<s>${tk(p[2])}</s>`:''}</div><p class="small soft">${p[4]}${p[9]?`<br>Price last seen ${p[9]}`:''}</p><div class="res">${fr?'Yearly kWh not published':`About <b>${tk(r.yr)}</b> saved a year<br><span class="small">${pay(c,p,r)}<br>${nf(r.kwh*.696)} kg less CO₂ a year</span>`}</div><label class="chk"><input type="checkbox" id="cmp-${cat}-${i}" data-i="${i}" ${sel.includes(i)?'checked':''}>Compare</label><a class="btn" href="${p[6]}" target="_blank" rel="noopener">View at ${p[5]}</a></div></article>`).join('')||`<p>Nothing matches. ${$('disc').checked&&!c.p.some(p=>p[2])?'We found no advertised discounts in this category.':'Try raising your budget or clearing the discount filter.'}</p>`;
  comp(c,fr)}
-function comp(c,fr){const s=[...sel].sort((a,b)=>a-b).map(i=>c.p[i]),n=val('qty');
+function comp(c,fr){const s=[...sel].sort((a,b)=>a-b).map(i=>c.p[i]).filter(Boolean),n=val('qty');
  $('cmph').textContent=fr?'Compare fridges side by side':'What it really costs over five years';
  if(!s.length){$('cmpn').textContent='Tick “Compare” on up to three products above.';$('bars').innerHTML=$('spec').innerHTML='';return}
  const own=$('mode').value==='own';
@@ -247,5 +258,7 @@ $('cards').addEventListener('change',e=>{const i=+e.target.dataset.i;if(e.target
 document.querySelector('.hero').addEventListener('change',hero);$('calculator').addEventListener('input',cal);
 const save=()=>({cat,sel,v:['bud','units','hrs','mon','qty','mode','sort','c-old','c-new','c-h','c-n','c-u','c-p'].map(i=>[i,$(i).value]),d:$('disc').checked});
 const start=d=>{const ok=d&&C[d.cat];if(ok)$('t-'+d.cat).checked=true;setCat(ok?d.cat:'fan');if(ok){d.v.forEach(([i,v])=>$(i).value=v);$('disc').checked=d.d;sel=d.sel;draw()}hero();cal()};
-start();const h=window.claude?.hot;h?.snapshot?.(save);h?.ready?.(d=>{if(d&&d.cat)start(d)});
+start();
+fetch('data/products.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{const v=save();load(d);setCat(cat);$('units').value=v.v[1][1];draw()}).catch(e=>console.warn('Using the built-in product list:',e));
+const h=window.claude?.hot;h?.snapshot?.(save);h?.ready?.(d=>{if(d&&d.cat)start(d)});
 }</script></body></html>

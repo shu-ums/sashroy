@@ -6,6 +6,18 @@ Live site: https://shu-ums.github.io/sashroy/
 
 ## Updating it
 
-The whole site is `index.html`. Products and prices are in the `C` list near the bottom, and electricity rates are in `S`. Prices were checked on 26 December 2026, so update that date in the About section when you change them. Changes pushed to `main` go live in a minute or two.
+The page is `index.html`. Electricity rates are in `S` near the bottom.
+
+Products and prices are in `data/products.json`. GitHub Actions updates that file every day at about 4:17 AM Dhaka time by running `scripts/update_products.py`, and the site republishes itself. To run it sooner, open **Actions > Update products > Run workflow**. Each run's page lists what changed and what couldn't be read.
+
+The update:
+
+- rechecks the price, discount and stock of every listed product, and hides ones that are sold out or removed
+- opens the shop pages in `LISTINGS` and adds BLDC fans, LED bulbs, inverter ACs (1 and 1.5 ton) and inverter fridges it hasn't seen
+- waits for a second run before accepting a price change of more than 35%
+- hides a product if its shop can't be read for 14 days
+- follows each shop's `robots.txt`, and doesn't work around shops that block automated visits
+
+To add another shop, add its category page to `LISTINGS` and its address to `SHOPS` in `index.html`.
 
 Sources are listed in the About section of the site.
