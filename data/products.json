@@ -967,6 +967,58 @@
    "firstSeen": "2026-12-28",
    "checked": "2026-12-28",
    "available": true
+  },
+  {
+   "category": "ac1",
+   "name": "Midea MSI-12CRN 1-Ton Inverter Air Conditioner",
+   "price": 34900,
+   "regular": null,
+   "watts": 700,
+   "facts": "Inverter, 1 ton",
+   "shop": "BDStall sellers",
+   "url": "https://www.bdstall.com/details/midea-msi-12crn-1-ton-inverter-air-conditioner-61769/",
+   "firstSeen": "2026-12-28",
+   "checked": "2026-12-28",
+   "available": true
+  },
+  {
+   "category": "ac1",
+   "name": "Gree GSH-12LMV410 1-Ton Split Inverter Air Conditioner",
+   "price": 40000,
+   "regular": null,
+   "watts": 700,
+   "facts": "Inverter, 1 ton",
+   "shop": "BDStall sellers",
+   "url": "https://www.bdstall.com/details/gree-gsh-12lmv410-1-ton-split-inverter-air-conditioner-51746/",
+   "firstSeen": "2026-12-28",
+   "checked": "2026-12-28",
+   "available": true
   }
- ]
+ ],
+ "leftOut": {
+  "https://www.bdstall.com/details/bright-7-watt-led-bulb-94177/": "2026-12-28",
+  "https://www.bdstall.com/details/bright-30-watt-daylight-6500k-led-bulb-94183/": "2026-12-28",
+  "https://www.bdstall.com/details/haier-hsu-19cleancool-15-ton-inverter-pro-ac-130740/": "2026-12-28",
+  "https://www.bdstall.com/details/haier-hsu-19antirustcool-16-ton-inverter-pro-ac-130744/": "2026-12-28",
+  "https://www.bdstall.com/details/gree-cosmo-gs-24xcoa3v-2-ton-inverter-ac-144147/": "2026-12-28",
+  "https://www.bdstall.com/details/midea-msi-24crn-20-ton-split-type-inverter-ac-59155/": "2026-12-28",
+  "https://www.bdstall.com/details/haier-hsu-19uvcool-16-ton-inverter-pro-ac-139687/": "2026-12-28",
+  "https://www.bdstall.com/details/haier-hsu-19ultimatecool-inverter-pro-16-ton-ac-139690/": "2026-12-28",
+  "https://www.bdstall.com/details/haier-hsu-24energycool-2-ton-inverter-ac-90806/": "2026-12-28",
+  "https://www.bdstall.com/details/gree-gs-24xzna3v-zeno-2-ton-inverter-ac-144148/": "2026-12-28",
+  "https://www.bdstall.com/details/general-asgg-24cpta-v-2-ton-inverter-air-conditioner-83894/": "2026-12-28",
+  "https://www.bdstall.com/details/haier-hsu-19heatcool-inverter-pro-16-ton-ac-139689/": "2026-12-28",
+  "https://www.bdstall.com/details/haier-19ultimatecool-16-ton-inverter-pro-ac-144503/": "2026-12-28",
+  "https://www.bdstall.com/details/gree-gs-36xczv32-3-ton-inverter-split-ac-112026/": "2026-12-28",
+  "https://www.bdstall.com/details/haier-hsu-13-antirustcool-11-ton-wi-fi-inverter-pro-x6-ac-163566/": "2026-12-28",
+  "https://www.bdstall.com/details/haier-hsu-24cleancool-2-ton-inverter-ac-86924/": "2026-12-28",
+  "https://www.bdstall.com/details/hisense-2-ton-split-inverter-ac-106957/": "2026-12-28",
+  "https://www.bdstall.com/details/whirlpool-freshmagic-pro-236l-inverter-refrigerator-86474/": "2026-12-28",
+  "https://www.bdstall.com/details/whirlpool-fresh-magic-pro-278l-gd-mirror-inverter-132584/": "2026-12-28",
+  "https://www.bdstall.com/details/whirlpool-fresh-magic-pro-236l-gd-mirror-inverter-132600/": "2026-12-28",
+  "https://www.techlandbd.com/vision-3d-pro-1-ton-aphci-inverter-ac": "2026-12-28",
+  "https://www.startech.com.bd/haier-1-1-ton-cleancool-pro-inverter-ac": "2026-12-28",
+  "https://www.startech.com.bd/haier-1-1-ton-inverter-ac": "2026-12-28",
+  "https://www.startech.com.bd/gree-2-ton-airy-split-inverter-ac-gs-24xarv32-pro": "2026-12-28"
+ }
 }
