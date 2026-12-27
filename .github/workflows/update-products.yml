@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: update-products
@@ -23,9 +22,7 @@ jobs:
           python-version: "3.13"
       - run: python scripts/test_update_products.py
       - run: python scripts/update_products.py
-      - name: Save and publish
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Save (GitHub Pages republishes by itself)
         run: |
           git diff --quiet -- data/products.json && exit 0
           git config user.name "github-actions[bot]"
@@ -34,5 +31,3 @@ jobs:
           git commit -m "Update products and prices"
           git pull --rebase
           git push
-          # A push made by a workflow doesn't rebuild the site by itself.
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

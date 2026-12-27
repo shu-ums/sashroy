@@ -21,6 +21,7 @@ DELAY = 1.5           # seconds between requests
 MAX_PER_CATEGORY = 30
 MAX_NEW_PAGES = 15    # new product pages opened per listing page per run
 STALE_DAYS = 14       # hide a product whose shop we haven't reached for this long
+RECHECK_DAYS = 30     # reopen a page we left out after this long
 JUMP = 0.35           # a bigger price change must be seen on two runs
 
 # Pages that list products: (shop name, URL)
@@ -276,6 +277,10 @@ def main():
         if before != (p["price"], p["available"]):
             log.append(f"Changed: {p['name']}: {before} -> {(p['price'], p['available'])}")
 
+    # Pages left out recently, so they don't use up each day's MAX_NEW_PAGES.
+    left_out = {u: d for u, d in data.get("leftOut", {}).items()
+                if (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(d)).days < RECHECK_DAYS}
+    data["leftOut"] = left_out
     known = {p["url"].rstrip("/") for p in products}
     names = {re.sub(r"\W", "", p["name"].lower()) + p["shop"] for p in products}
     for shop, listing in LISTINGS:
@@ -284,7 +289,8 @@ def main():
         except (OSError, ValueError) as e:
             log.append(f"Listing not read, {e}: {listing}")
             continue
-        candidates = [u for u, label in links.items() if u.rstrip("/") not in known and looks_relevant(label)]
+        candidates = [u for u, label in links.items() if u.rstrip("/") not in known and u not in left_out
+                      and looks_relevant(label)]
         log.append(f"{listing}: {len(links)} links, {len(candidates)} to look at")
         for url in candidates[:MAX_NEW_PAGES]:
             known.add(url.rstrip("/"))
@@ -294,6 +300,7 @@ def main():
                 log.append(f"{e}: {url}")
                 continue
             if not item:
+                left_out[url] = today
                 log.append(f"Left out: {url}")
                 continue
             key = re.sub(r"\W", "", item["name"].lower()) + shop
