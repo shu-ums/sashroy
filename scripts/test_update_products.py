@@ -48,6 +48,21 @@ class Tests(unittest.TestCase):
         u.refresh(p, seen(), "2026-12-28")
         self.assertTrue(p["available"])
 
+    def test_sold_out_in_words(self):
+        page = '<h1>Haier AC</h1><p>৳44,500</p><span>Stock : </span><b>Out of Stock</b>'
+        self.assertTrue(u.parse_product(page)["out"])
+        self.assertFalse(u.parse_product(PAGE)["out"])
+        self.assertFalse(u.parse_product("<h1>AC</h1>In Stock. We will email you when it is back in stock")["out"])
+
+    def test_missing_price_twice_hides(self):
+        p = listed()
+        u.refresh(p, seen(price=None), "2026-12-27")
+        self.assertTrue(p["available"])
+        u.refresh(p, seen(price=None), "2026-12-28")
+        self.assertFalse(p["available"])
+        u.refresh(p, seen(), "2026-12-29")
+        self.assertTrue(p["available"])
+
     def test_unusable_price_keeps_old(self):
         p = listed()
         self.assertFalse(u.refresh(p, seen(price=1), "2026-12-27"))

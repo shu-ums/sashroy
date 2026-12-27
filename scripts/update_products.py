@@ -47,6 +47,9 @@ SKIP = re.compile(r"\b(used|refurbished|second.?hand|recondition\w*|combo|pack o
                   r"chest|freezer|beverage|showcase|cassette|ceiling type)\b", re.I)
 
 
+SOLD_OUT = re.compile(r"out.?of.?stock|stock.?out\b|sold.?out|discontinued", re.I)
+
+
 # ---------- reading pages ----------
 
 def number(value):
@@ -100,7 +103,10 @@ def parse_product(page):
     price = number(offer.get("price") or offer.get("lowPrice") or
                    meta(page, "product:sale_price:amount", "product:price:amount", "price"))
     stock = str(offer.get("availability") or meta(page, "product:availability", "og:availability") or "")
-    out = bool(re.search(r"out.?of.?stock|soldout|discontinued", stock, re.I))
+    # Some shops only say it in words, beside the product's name or on a "Stock:" line.
+    beside = plain(page[heading.start():])[:1000] if heading else ""
+    labelled = r"\b(?:stock|availability|status)\s*:\s*(?:out|sold|stock out|discontinued|up.?coming)"
+    out = bool(SOLD_OUT.search(stock) or SOLD_OUT.search(beside) or re.search(labelled, plain(page), re.I))
     return {"name": name, "price": price, "regular": regular_price(page, price, offer), "out": out, "text": plain(page)}
 
 
@@ -197,7 +203,12 @@ def refresh(product, page, today):
         return True
     low, high = PRICE_RANGE[product["category"]]
     price = page["price"]
-    if not price or not low <= price <= high:
+    if not price:  # shops often drop the price when a product is gone; hide it if that lasts two runs
+        if product.get("pending") == "no price":
+            product.update(available=False)
+        product["pending"] = "no price"
+        return False
+    if not low <= price <= high:
         return False
     if abs(price - product["price"]) > JUMP * product["price"] and product.get("pending") != price:
         product["pending"] = price  # wait for a second run to agree

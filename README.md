@@ -12,11 +12,13 @@ Products and prices are in `data/products.json`. GitHub Actions updates that fil
 
 The update:
 
-- rechecks the price, discount and stock of every listed product, and hides ones that are sold out or removed
+- rechecks the price, discount and stock of every listed product, and hides ones that are sold out or removed (they return if restocked)
 - opens the shop pages in `LISTINGS` and adds BLDC fans, LED bulbs, inverter ACs (1 and 1.5 ton) and inverter fridges it hasn't seen
 - waits for a second run before accepting a price change of more than 35%
 - hides a product if its shop can't be read for 14 days
 - follows each shop's `robots.txt`, and doesn't work around shops that block automated visits
+
+Product pictures are drawn by `art()` in `index.html`: each brand has its own colour and pattern (`BRANDS`), new brands get one automatically, and details such as a light kit or two doors come from the product's name.
 
 To add another shop, add its category page to `LISTINGS` and its address to `SHOPS` in `index.html`.
 
